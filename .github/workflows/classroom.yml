@@ -1,0 +1,68 @@
+name: 교실용 ZIP 빌드 및 공개
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  classroom:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: 소스 가져오기
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Go 설치
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: src/go.mod
+          cache: false
+
+      - name: 교실용 프로그램 만들기
+        working-directory: src
+        env:
+          GOOS: windows
+          GOARCH: amd64
+          CGO_ENABLED: "0"
+        run: |
+          go build -trimpath -buildvcs=false -ldflags="-s -w" -o "$RUNNER_TEMP/HeartPost.exe" .
+
+      - name: 교실용 ZIP 만들기
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          from zipfile import ZIP_DEFLATED, ZipFile
+          tmp = Path(os.environ["RUNNER_TEMP"])
+          files = {
+              "00-시작하기.txt": Path("00-시작하기.txt"),
+              "01-교사용안내와학생활동지.pdf": Path("post-guide.pdf"),
+              "02-롤링페이퍼인쇄예시.pdf": Path("post-sample.pdf"),
+              "HeartPost.exe": tmp / "HeartPost.exe",
+              "postoffice.html": Path("postoffice.html"),
+              "LICENSES.txt": Path("LICENSES.txt"),
+          }
+          target = tmp / "maeum-post-office.zip"
+          with ZipFile(target, "w", compression=ZIP_DEFLATED) as archive:
+              for name, path in files.items():
+                  archive.write(path, name)
+          with ZipFile(target) as archive:
+              if archive.testzip() is not None:
+                  raise SystemExit("ZIP 검사 실패")
+          PY
+
+      - name: 교실용 ZIP 공개
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="classroom-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          gh release create "$tag" "$RUNNER_TEMP/maeum-post-office.zip" \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
+            --title "마음우체국 교실용 Windows 64비트" \
+            --notes "압축을 풀고 00-시작하기.txt를 읽어 주세요."
