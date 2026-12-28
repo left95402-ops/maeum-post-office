@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="학생들이 친구에게 쓴 편지를 한 사람씩 모아 인쇄하는 학급용 롤링페이퍼 웹앱입니다. 가상 학급으로 체험하고 선생님 PC에서 시작하세요.">
+<title>마음우체국 · 선생님을 위한 학년말 롤링페이퍼</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#203e40;background:#fffdf8;word-break:keep-all;letter-spacing:-.035em;font:16px/1.65 'Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR',sans-serif}h1,h2,h3,p{margin:0}a{color:#196755;text-underline-offset:4px;font-weight:700}main,header,footer{margin:auto;width:min(1110px,91%)}header,footer{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 0}header{border-bottom:1px solid #e8e8dd}header b{display:flex;align-items:center;gap:10px;font-size:23px;letter-spacing:-.07em}header svg{width:40px}header a{text-decoration:none;font-size:15px}
+.hero,.row,.pair{display:grid;gap:34px;align-items:center}.hero{grid-template-columns:.97fr 1.03fr;padding:54px 0 48px}
+h1{font-size:clamp(35px,4.1vw,56px);line-height:1.27;letter-spacing:-.075em;margin:12px 0 20px}
+h1 em{color:#147964;font-style:normal}h2{font-size:28px;letter-spacing:-.055em;margin-bottom:6px}h3{font-size:21px;letter-spacing:-.05em;margin:6px 0}
+.hero p,.panel p{color:#4e676a}.hero p{max-width:435px;font-size:17px}
+.over{font-weight:700;font-size:14px;color:#ae4938}.links{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.btn{display:inline-block;padding:12px 18px;border-radius:12px;color:white;background:#136e5f;text-decoration:none;font-size:16px;border:1px solid transparent}
+.btn:hover{filter:brightness(.93)}.secondary{color:#186657;background:#ffffff;border-color:#c7ded6}small{font-size:14px;color:#546c68}
+.art{position:relative;background:#e1f4f2;padding:22px;border-radius:28px;transform:rotate(1.5deg);background-image:radial-gradient(#6cbeb34d 1px,transparent 1.5px);background-size:16px 16px}
+.art img{width:100%;display:block;border-radius:14px;box-shadow:0 12px 28px #26565324}.art:after{position:absolute;top:-10px;left:37%;content:'';width:115px;height:29px;background:#fbd384bb;transform:rotate(-6deg)}
+.row{grid-template-columns:1fr 1.35fr;background:#1a4b49;color:white;padding:25px 33px;border-radius:23px;gap:20px}
+.row label{font-size:20px;font-weight:bold}.row input{width:84px;font:inherit;color:#244c48;background:white;text-align:center;border:0;border-radius:10px;padding:5px;margin:0 6px}
+.row p{font-size:13px;color:#c5e3d8;margin-top:7px}.numbers{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:8px}
+.numbers div{border-left:1px solid #ffffff32;font-size:14px;color:#e7faf2}.numbers b{display:block;color:#ffe1a3;font-size:28px;line-height:1.35}
+section{padding:38px 0}.pair{grid-template-columns:1fr 1fr;gap:20px;align-items:stretch;margin-top:16px}
+.panel{background:white;padding:24px 26px;border-radius:21px;border:1px solid #e6e7dd;display:flex;align-items:flex-start;flex-direction:column}
+.panel p{margin-bottom:18px}.panel .btn{margin-top:auto}.panel span{background:#fff0e7;color:#a84630;border-radius:7px;padding:2px 9px;font-size:14px;font-weight:700}
+section+section{padding-top:0}
+.steps ol{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0;list-style:none}
+.steps li{padding:20px;background:#f2f6ee;border-radius:16px}.steps b{display:block;margin-bottom:5px;color:#136e5f}
+.note{padding:15px 19px;background:#fff0de;border-radius:15px;font-size:14px;color:#664729}
+footer{border-top:1px solid #dfebde;color:#526e6e;font-size:14px}
+@media(max-width:825px){.row,.hero,.pair,.steps ol{grid-template-columns:1fr}.hero{padding:32px 0}.art{margin:0 6px;padding:15px}.row{padding:22px 14px;text-align:center}.numbers div:first-child{border:0}.numbers b{font-size:22px}.numbers div{font-size:13px}.row label{font-size:18px}h2{font-size:24px}header b{font-size:20px}header a{font-size:14px}.btn{padding:11px 13px;font-size:15px}.panel{padding:20px}footer{flex-wrap:wrap}}
+</style></head><body>
+<header><b><svg viewBox="0 0 48 40" aria-hidden="true"><g transform="rotate(-8 24 20)"><rect x="2" y="5" width="44" height="31" fill="#f0624e" rx="6"/><path d="M4 9L24 22 44 9" fill="none" stroke="#fff2da" stroke-width="2.5"/><path d="M24 29C4 16 24 11 24 19C27 10 43 17 24 29" fill="#fff4de"/></g></svg>마음우체국</b><a href="post-guide.pdf">수업 안내서 ↗</a></header>
+<main><div class="hero"><div><div class="over">선생님을 위한 학년말 롤링페이퍼</div>
+<h1>친구들이 쓴 마음을<br><em>한 사람씩 모아</em> 줘요</h1>
+<p>학생은 내 캐릭터와 편지지를 고르고, 선생님은 편지를 읽고 승인해요. 한 해의 추억을 종이로 인쇄하거나 PDF로 저장하세요.</p>
+<div class="links"><a href="#start" class="btn">우리 반에서 시작하기</a><a class="btn secondary" href="demo.html">가상 학급 체험</a></div>
+<small>학생 계정 없이 이용 · 한 학급 2~40명</small></div>
+<div class="art"><img alt="토끼 캐릭터와 별밤 테두리를 고르는 롤링페이퍼 미리보기" src="character.png"></div></div>
+<div class="row"><div><label for="size">우리 반 학생 수 <input id="size" type="number" min="2" max="40" value="23" step="1" inputmode="numeric">명</label><p id="hint">모두 쓰고 전부 승인한 경우예요. 이름은 입력하지 않아요.</p></div>
+<div class="numbers" aria-live="polite"><div><b id="each">22명</b>한 명이 쓸 친구</div><div><b id="total">506장</b>전체 편지</div><div><b id="pages">46쪽</b>단면 인쇄</div></div></div>
+<section id="start"><h2>교실 환경에 맞는 방법을 골라요</h2>
+<p>실제 학급은 선생님이 내려받은 앱에서 만들어요. 두 방식의 자료는 서로 연동되지 않아요.</p>
+<div class="pair"><div class="panel"><span>여러 기기에서 동시에</span><h3>교실용 · Windows 10/11 x64</h3>
+<p>GitHub의 Releases에서 <b>maeum-post-office.zip</b>을 받으세요. 교실용 파일이 아직 없다면 옆의 한 대용을 이용하세요. 학교가 허용한 PC에서만 압축을 풀고 HeartPost.exe를 실행하세요.</p>
+<a class="btn" id="release" hidden target="_blank" rel="noopener noreferrer">교실용 배포 목록 보기 ↗</a>
+<small id="localhint">교실용 배포 목록은 GitHub 저장소 오른쪽의 Releases에서 열 수 있어요.</small></div>
+<div class="panel"><span>한 대로 돌아가며</span><h3>한 대용 · Chrome 또는 Edge</h3>
+<p>HTML 파일을 저장하고 같은 기기의 브라우저 일반 창에서 여세요. 학생들은 이름과 개인 코드로 한 명씩 입장해요. 수업 후 학급 보관 파일을 저장하세요.</p>
+<a class="btn secondary" href="postoffice.html" download>한 대용 HTML 받기 ↓</a></div></div>
+</section>
+<section class="steps"><h2>작성 현황을 확인하고 인쇄해요</h2>
+<ol><li><b>1　학급 만들기</b>학생 이름을 한 줄씩 붙여 넣고 글자 수와 스티커 사용 개수를 정해요. 인원수에 맞춰 목표가 정해져요.</li>
+<li><b>2　편지 모으기</b>개인 입장권을 나눠 주고 접수를 열어요. 한눈에 보기에서 새로고침하면 작성 중인 학생과 남은 친구를 확인할 수 있어요.</li>
+<li><b>3　검토하고 인쇄하기</b>접수를 마감하고 편지를 읽은 뒤 승인하거나 보류해요. 승인한 편지만 학생별 또는 전체로 출력해요. <a href="post-sample.pdf">인쇄 예시 ↗</a></li></ol>
+<div class="note"><b>개인정보 보호</b>　실제 명단이나 편지, 개인 QR코드와 보관 파일을 GitHub에 올리지 마세요. 교실용은 학교에서 허용한 신뢰할 수 있는 내부망에서만 사용하세요. 교실용 통신과 교사용 PC의 자료 파일은 암호화되지 않아요. 학교에서 실행 파일이나 기기 간 연결을 차단하면 한 대용을 사용하세요.</div>
+</section></main>
+<footer><b>마음우체국</b><a href="post-guide.pdf">교사용 안내와 학생 활동지</a><a href="LICENSES.txt">사용한 글꼴과 라이브러리</a></footer>
+<script>
+const owner=location.hostname.match(/^([a-zA-Z0-9-]+)\.github\.io$/i),repo=location.pathname.split('/')[1];
+const releaseLink=document.getElementById("release");
+if(owner && /^[a-zA-Z0-9_.-]+$/.test(repo) && repo!=="index.html"){
+ releaseLink.href="https://github.com/"+owner[1]+"/"+repo+"/releases";
+ releaseLink.hidden=false; document.getElementById("localhint").hidden=true;
+}else{releaseLink.remove()}
+
+const num=document.getElementById('size'),hint=document.getElementById('hint'),defaultMessage=hint.textContent
+num.oninput=()=>{let n=num.valueAsNumber,ok=Number.isInteger(n)&&n>=2&&n<=40;hint.textContent=ok?defaultMessage:'학생 수를 2명에서 40명 사이로 입력하세요.'
+for(const [id,val,suffix] of [['each',n-1,'명'],['total',n*(n-1),'장'],['pages',n*Math.ceil((n-1)/12),'쪽']])document.getElementById(id).textContent=ok?val.toLocaleString('ko-KR')+suffix:'—'}
+</script></body></html>
